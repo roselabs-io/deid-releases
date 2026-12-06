@@ -17,7 +17,7 @@ from the Hugging Face Hub; only model files are downloaded, and no text is sent.
 ## First launch
 
 The first launch shows a setup screen. It downloads the detection model (required) and, if chosen, the dictation model
-(486 MB), with progress; "Quit" closes the window. A dictation model not chosen there is downloaded from the Text step,
+(486 MB), with progress; "Quit" closes the window. A last optional step opens the Claude Desktop extension, or is skipped; it can also be done from the account menu. A dictation model not chosen there is downloaded from the Text step,
 at the first use of Dicter. Both are stored in the data directory below.
 
 ## Connect to Claude
@@ -29,12 +29,12 @@ application must be installed. Showing an answer in the window and reading the o
 
 | Client | Steps |
 |---|---|
-| Claude Desktop (macOS, Windows) | download `deid.mcpb` from the latest release, open it with Claude Desktop and install it. If deid is installed elsewhere than the default location, set "Path of deid-mcp" in the extension's settings |
-| Claude Code (macOS) | download `deid-claude-plugin.zip` and unzip it, then in Claude Code run `/plugin marketplace add <the unzipped folder>` and `/plugin install deid@deid` |
+| Claude Desktop (macOS, Windows) | in deid, Settings › "Connect to Claude" › "Connect to Claude Desktop": deid opens its bundled extension with Claude Desktop, which asks you to confirm. If Claude Desktop is not installed, the dialog says so and offers Claude's download page. If deid is installed elsewhere than the default location, set "Path of deid-mcp" in the extension's settings |
+| Claude Code (macOS), under "Advanced" in the dialog | in Claude Code run `/plugin marketplace add /Applications/deid.app/Contents/Resources/deid-backend/claude-plugin` and `/plugin install deid@deid` |
 | Another client that starts local MCP servers over standard input and output | set its command to the `deid-mcp` executable. macOS: `/Applications/deid.app/Contents/Resources/deid-backend/deid-mcp`. Codex CLI, in `~/.codex/config.toml`: `[mcp_servers.deid]` and `command = "/Applications/deid.app/Contents/Resources/deid-backend/deid-mcp"` |
 
 `reidentify_to_file` writes into the output folder set in Settings, "Output folder for restored files"; without one it refuses, and it does not overwrite a file. Settings has "Connect to Claude", which shows the same
-steps. `DEID_MCP_READ_ONLY=1` in the client's environment for the
+steps. `deid.mcpb` and `deid-claude-plugin.zip` are also release files, for a client that cannot reach the application's copy. `DEID_MCP_READ_ONLY=1` in the client's environment for the
 server removes the two tools that write an answer.
 
 The extension and the plugin were not tested with every client version, and the Linux AppImage is not covered. Claude
@@ -51,7 +51,7 @@ deid data", which deletes the models, the sessions, their key and the window's s
 |---|---|---|---|
 | Models, sessions | `~/Library/Application Support/io.roselabs.deid/` | `%APPDATA%\io.roselabs.deid\` | `~/.local/share/io.roselabs.deid/` |
 | Window storage and caches | `~/Library/WebKit/io.roselabs.deid/`, `~/Library/Caches/io.roselabs.deid/` | `%LOCALAPPDATA%\io.roselabs.deid\` | `~/.local/share/io.roselabs.deid/`, `~/.cache/io.roselabs.deid/` |
-| Key of the sessions | Keychain: service `io.roselabs.deid`, account `sessions-key` | Credential Manager: `sessions-key@io.roselabs.deid` | Secret Service: service `io.roselabs.deid`, user `sessions-key` |
+| Key of the sessions | Keychain: service `io.roselabs.deid`, account `sessions-key-2`; an item with the account `sessions-key` is the earlier build's, which the application copies into its own item and deletes | Credential Manager: `sessions-key@io.roselabs.deid` | Secret Service: service `io.roselabs.deid`, user `sessions-key` |
 
 On Windows, uninstalling deid asks whether to remove the models, the sessions and their key of the user who
 uninstalls; a silent uninstall removes them only with `msiexec /x deid-windows-x64.msi DEIDREMOVEDATA=1 /qn`. The

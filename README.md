@@ -29,9 +29,9 @@ application must be installed. Showing an answer in the window and reading the o
 
 | Client | Steps |
 |---|---|
-| Claude Desktop (macOS, Windows) | in deid, Settings › "Connect to Claude" › "Connect to Claude Desktop": deid opens its bundled extension with Claude Desktop, which asks you to confirm. If Claude Desktop is not installed, the dialog says so and offers Claude's download page. If deid is installed elsewhere than the default location, set "Path of deid-mcp" in the extension's settings |
-| Claude Code (macOS), under "Advanced" in the dialog | in Claude Code run `/plugin marketplace add /Applications/deid.app/Contents/Resources/deid-backend/claude-plugin` and `/plugin install deid@deid` |
-| Another client that starts local MCP servers over standard input and output | set its command to the `deid-mcp` executable. macOS: `/Applications/deid.app/Contents/Resources/deid-backend/deid-mcp`. Codex CLI, in `~/.codex/config.toml`: `[mcp_servers.deid]` and `command = "/Applications/deid.app/Contents/Resources/deid-backend/deid-mcp"` |
+| Claude Desktop (macOS, Windows) | in deid, Settings › "Connect to Claude" › "Connect to Claude Desktop": deid opens its bundled extension with Claude Desktop, which asks you to confirm. If Claude Desktop is not installed, the dialog says so and offers Claude's download page. If Deid is not installed in its usual location, set "Location of Deid" in the extension's settings to the file named `deid-mcp` in the `deid-backend` folder inside the installed application |
+| Claude Code (macOS), under "Advanced" in the dialog | in Claude Code run `/plugin marketplace add /Applications/Deid.app/Contents/Resources/deid-backend/claude-plugin` and `/plugin install deid@deid` |
+| Another client that starts local MCP servers over standard input and output | set its command to the `deid-mcp` executable. macOS: `/Applications/Deid.app/Contents/Resources/deid-backend/deid-mcp`. Codex CLI, in `~/.codex/config.toml`: `[mcp_servers.deid]` and `command = "/Applications/Deid.app/Contents/Resources/deid-backend/deid-mcp"` |
 
 `reidentify_to_file` writes into the output folder set in Settings, "Output folder for restored files"; without one it refuses, and it does not overwrite a file. Settings has "Connect to Claude", which shows the same
 steps. `deid.mcpb` and `deid-claude-plugin.zip` are also release files, for a client that cannot reach the application's copy. `DEID_MCP_READ_ONLY=1` in the client's environment for the
